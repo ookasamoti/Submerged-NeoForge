@@ -29,7 +29,11 @@ public abstract class BlockUpdateShapeMixin {
             BlockState neighborState,
             RandomSource random
     ) {
-        if (!((Object) this instanceof Block block) || !SubmergedTargetBlocks.shouldHaveWaterlogged(block)) {
+        if (!((Object) this instanceof Block block)) {
+            return original;
+        }
+
+        if (!SubmergedTargetBlocks.shouldHaveWaterlogged(block)) {
             return original;
         }
 

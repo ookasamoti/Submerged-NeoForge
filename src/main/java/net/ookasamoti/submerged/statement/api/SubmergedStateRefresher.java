@@ -13,7 +13,7 @@ public interface SubmergedStateRefresher {
 
     default <V extends Comparable<V>> Collection<BlockState> addBlockProperty(
             Block owner,
-            Property<V> property,
+            Property<@org.jetbrains.annotations.NotNull V> property,
             V defaultValue
     ) {
         return Collections.emptyList();

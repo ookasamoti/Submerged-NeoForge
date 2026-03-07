@@ -15,7 +15,12 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class BlockFluidStateMixin {
     @ModifyReturnValue(method = "getFluidState", at = @At("RETURN"))
     private FluidState submerged$returnWaterIfWaterlogged(FluidState original, BlockState state) {
-        if (!((Object) this instanceof Block block) || !SubmergedTargetBlocks.shouldHaveWaterlogged(block)) {
+        Object self = this;
+        if (!(self instanceof Block block)) {
+            return original;
+        }
+
+        if (!SubmergedTargetBlocks.shouldHaveWaterlogged(block)) {
             return original;
         }
 

@@ -23,10 +23,10 @@ public class SubmergedStateRefresherImpl implements SubmergedStateRefresher {
     @SuppressWarnings("unchecked")
     public <V extends Comparable<V>> Collection<BlockState> addBlockProperty(
             Block owner,
-            Property<V> property,
+            Property<@org.jetbrains.annotations.NotNull V> property,
             V defaultValue
     ) {
-        StateDefinition<Block, BlockState> stateDefinition = owner.getStateDefinition();
+        StateDefinition<Block, @org.jetbrains.annotations.NotNull BlockState> stateDefinition = owner.getStateDefinition();
         MutableStateManager<Block, BlockState> mutable =
                 (MutableStateManager<Block, BlockState>) stateDefinition;
         RefreshableStateManager<Block, BlockState> refreshable =
@@ -84,7 +84,7 @@ public class SubmergedStateRefresherImpl implements SubmergedStateRefresher {
     @Override
     @SuppressWarnings("unchecked")
     public Collection<BlockState> removeBlockProperty(Block owner, Property<?> property) {
-        StateDefinition<Block, BlockState> stateDefinition = owner.getStateDefinition();
+        StateDefinition<Block, @org.jetbrains.annotations.NotNull BlockState> stateDefinition = owner.getStateDefinition();
         MutableStateManager<Block, BlockState> mutable =
                 (MutableStateManager<Block, BlockState>) stateDefinition;
         RefreshableStateManager<Block, BlockState> refreshable =

@@ -13,7 +13,7 @@ public abstract class BlockStateMixin implements SubmergedBlockStateExtensions<B
     public abstract Block getBlock();
 
     @Shadow
-    protected abstract void initCache();
+    public abstract void initCache();
 
     @Override
     public Block submerged$getBlock() {

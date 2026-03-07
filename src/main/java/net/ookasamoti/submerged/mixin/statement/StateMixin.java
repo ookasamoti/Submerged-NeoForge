@@ -13,12 +13,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import java.util.Map;
 
 @Mixin(StateHolder.class)
-public abstract class StateMixin<O, S> implements SubmergedStateExtensions<S> {
-    @Shadow
-    @Final
-    @Mutable
-    protected O owner;
-
+public abstract class StateMixin<S> implements SubmergedStateExtensions<S> {
     @Shadow
     @Final
     @Mutable
@@ -37,10 +32,10 @@ public abstract class StateMixin<O, S> implements SubmergedStateExtensions<S> {
     public abstract void populateNeighbours(Map<Map<Property<?>, Comparable<?>>, S> possibleStateMap);
 
     @Shadow
-    public abstract <T extends Comparable<T>, V extends T> S setValue(Property<T> property, V value);
+    public abstract <T extends Comparable<T>, V extends T> S setValue(Property<@org.jetbrains.annotations.NotNull T> property, V value);
 
     @Override
-    public <T extends Comparable<T>> boolean submerged$addEntry(Property<T> property, T value) {
+    public <T extends Comparable<T>> boolean submerged$addEntry(Property<@org.jetbrains.annotations.NotNull T> property, T value) {
         if (this.values.containsKey(property)) {
             return false;
         }
@@ -91,7 +86,7 @@ public abstract class StateMixin<O, S> implements SubmergedStateExtensions<S> {
     }
 
     @Override
-    public <T extends Comparable<T>> S submerged$with(Property<T> property, T value) {
+    public <T extends Comparable<T>> S submerged$with(Property<@org.jetbrains.annotations.NotNull T> property, T value) {
         return this.setValue(property, value);
     }
 }

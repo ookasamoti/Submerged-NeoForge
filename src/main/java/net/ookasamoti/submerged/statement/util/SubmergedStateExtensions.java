@@ -6,7 +6,7 @@ import net.minecraft.world.level.block.state.properties.Property;
 import java.util.Map;
 
 public interface SubmergedStateExtensions<S> {
-    default <T extends Comparable<T>> boolean submerged$addEntry(Property<T> property, T value) {
+    default <T extends Comparable<T>> boolean submerged$addEntry(Property<@org.jetbrains.annotations.NotNull T> property, T value) {
         return false;
     }
 
@@ -31,7 +31,7 @@ public interface SubmergedStateExtensions<S> {
         return Map.of();
     }
 
-    default <T extends Comparable<T>> S submerged$with(Property<T> property, T value) {
+    default <T extends Comparable<T>> S submerged$with(Property<@org.jetbrains.annotations.NotNull T> property, T value) {
         return null;
     }
 

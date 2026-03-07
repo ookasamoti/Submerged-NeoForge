@@ -24,7 +24,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -193,7 +192,7 @@ public abstract class StateManagerMixin<O, S extends StateHolder<O, S>>
             MapCodec<S> propertyCodec,
             Supplier<S> holderSupplier,
             String fieldName,
-            Property<T> property
+            Property<@org.jetbrains.annotations.NotNull T> property
     ) {
         return com.mojang.serialization.Codec.mapPair(
                 propertyCodec,
@@ -201,7 +200,7 @@ public abstract class StateManagerMixin<O, S extends StateHolder<O, S>>
                         .fieldOf(fieldName)
                         .orElseGet((ops) -> {}, () -> property.value(holderSupplier.get()))
         ).xmap(
-                pair -> (S) ((StateHolder<?, ?>) pair.getFirst()).setValue(property, ((Property.Value<T>) pair.getSecond()).value()),
+                pair -> (S) ((StateHolder<?, ?>) pair.getFirst()).setValue(property, ((Property.Value<@org.jetbrains.annotations.NotNull T>) pair.getSecond()).value()),
                 state -> Pair.of(state, property.value(state))
         );
     }

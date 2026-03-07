@@ -5,11 +5,16 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import java.util.*;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -54,7 +59,7 @@ public abstract class BlockShapeFunctionMixin {
         Map<Property<?>, Comparable<?>> fixedValues = Arrays.stream(properties)
                 .collect(Collectors.toMap(
                         Function.identity(),
-                        property -> submerged$getFirstValue(property)
+                        BlockShapeFunctionMixin::submerged$getFirstValue
                 ));
 
         Map<Map<Property<?>, Comparable<?>>, VoxelShape> lookup = self.getStateDefinition()
@@ -75,6 +80,7 @@ public abstract class BlockShapeFunctionMixin {
         });
     }
 
+    @Unique
     private static Map<Property<?>, Comparable<?>> submerged$extractKey(BlockState state, List<Property<?>> properties) {
         Map<Property<?>, Comparable<?>> key = new LinkedHashMap<>();
         for (Property<?> property : properties) {
@@ -83,6 +89,7 @@ public abstract class BlockShapeFunctionMixin {
         return key;
     }
 
+    @Unique
     private static boolean submerged$matchesFixedValues(BlockState state, Map<Property<?>, Comparable<?>> fixedValues) {
         for (Map.Entry<Property<?>, Comparable<?>> entry : fixedValues.entrySet()) {
             Comparable<?> value = submerged$getValueUnchecked(state, entry.getKey());
@@ -93,25 +100,28 @@ public abstract class BlockShapeFunctionMixin {
         return true;
     }
 
-    @SuppressWarnings({"rawtypes", "unchecked"})
+    @Unique
     private static Comparable<?> submerged$getFirstValue(Property<?> property) {
-        return (Comparable<?>) property.getPossibleValues().getFirst();
+        return property.getPossibleValues().getFirst();
     }
 
+    @Unique
     @SuppressWarnings({"rawtypes", "unchecked"})
     private static Comparable<?> submerged$getValueUnchecked(BlockState state, Property<?> property) {
-        return (Comparable<?>) state.getValue((Property) property);
+        return state.getValue((Property) property);
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @Unique
+    @SuppressWarnings({"rawtypes", "unchecked"})
     private static BlockState submerged$setValueUnchecked(BlockState state, Property<?> property, Comparable<?> value) {
-        return submerged$setValueTyped(state, (Property) property, (Comparable) value);
+        return submerged$setValueTyped(state, (Property) property, value);
     }
 
+    @Unique
     private static <T extends Comparable<T>> BlockState submerged$setValueTyped(
             BlockState state,
-            Property<T> property,
-            Comparable value
+            Property<@org.jetbrains.annotations.NotNull T> property,
+            Comparable<?> value
     ) {
         return state.setValue(property, property.getValueClass().cast(value));
     }

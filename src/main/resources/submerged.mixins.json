@@ -6,7 +6,6 @@
     "BlockFluidStateMixin",
     "BlockPlacementMixin",
     "BlockUpdateShapeMixin",
-    "BlockWaterloggedInterfaceMixin",
     "FaceAttachedHorizontalDirectionalPlacementMixin",
     "OverridePlacementMixin",
     "WaterloggedInterfaceMixin",
