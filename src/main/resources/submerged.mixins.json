@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "package": "net.ookasamoti.submerged.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BlockFluidStateMixin",
+    "BlockPlacementMixin",
+    "BlockUpdateShapeMixin",
+    "BlockWaterloggedInterfaceMixin",
+    "OverridePlacementMixin",
+    "statement.BlockDefaultStateInvoker",
+    "statement.BlockStateMixin",
+    "statement.IdListMixin",
+    "statement.StateManagerBuilderMixin",
+    "statement.StateManagerMixin",
+    "statement.StateMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
