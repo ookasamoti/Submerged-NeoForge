@@ -9,7 +9,8 @@ public final class SubmergedTargetBlocks {
     private static final Set<Block> TARGET_BLOCKS = Set.of(
             Blocks.STONECUTTER,
             Blocks.ENCHANTING_TABLE,
-            Blocks.ANVIL
+            Blocks.ANVIL,
+            Blocks.GRINDSTONE
     );
 
     private SubmergedTargetBlocks() {

@@ -6,7 +6,8 @@ import org.spongepowered.asm.mixin.Mixin;
 @Mixin({
         StonecutterBlock.class,
         EnchantingTableBlock.class,
-        AnvilBlock.class
+        AnvilBlock.class,
+        GrindstoneBlock.class
 })
 public abstract class WaterloggedInterfaceMixin implements SimpleWaterloggedBlock {
 }
